@@ -1,4 +1,4 @@
-yt-dlp>=2026.10.26
+yt-dlp>=2026.11.23
 customtkinter>=6.0.0
 Pillow>=13.0.0
 psutil>=7.2.2
