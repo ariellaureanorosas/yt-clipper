@@ -4,12 +4,13 @@ Garante que nenhum ffmpeg/processo órfão fique rodando após cancelamento
 ou fechamento da janela.
 """
 
+import contextlib
 import os
 import subprocess
 import threading
 
 _lock = threading.Lock()
-_active_procs = set()
+_active_procs: set[subprocess.Popen] = set()
 
 
 class ProcessingCancelled(Exception):
@@ -52,7 +53,7 @@ def kill_ffmpeg_by_dir_quoted(token: str) -> None:
         "| Where-Object { $_.CommandLine.Contains('" + safe_token + "') } "
         "| ForEach-Object { Stop-Process -Id $_.ProcessId -Force -ErrorAction SilentlyContinue }"
     )
-    try:
+    with contextlib.suppress(Exception):
         subprocess.run(
             [
                 'powershell',
@@ -65,8 +66,6 @@ def kill_ffmpeg_by_dir_quoted(token: str) -> None:
             text=True,
             timeout=30,
         )
-    except Exception:
-        pass
 
 
 def cleanup_for_dir(dir_path: str) -> None:
