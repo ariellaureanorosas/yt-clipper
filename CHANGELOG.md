@@ -7,6 +7,20 @@ projeto adere ao [Versionamento Semântico](https://semver.org/lang/pt-BR/).
 
 ## [Não publicado]
 
+### Adicionado
+
+- Verificação de tipos com mypy no CI (zero erros) e lint expandido do Ruff
+  (bugbear, pyupgrade, simplify, comprehensions, returns e regras RUF), com
+  as correções aplicadas em todo o código.
+- Análise estática de segurança com CodeQL (Python).
+- Cobertura mínima do núcleo elevada de 55% para 70% (atual: 72,4%).
+
+### Alterado
+
+- Relatório de correção do fluxo de atualização movido da raiz para
+  `docs/verification/2026-11-25-correcao-atualizacao.md`.
+
+
 ## [1.3.1] - 2026-11-25
 
 ### Adicionado
