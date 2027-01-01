@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="360" viewBox="0 0 1200 360" role="img" aria-label="YouTube Clipper">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b1020"/><stop offset=".55" stop-color="#101736"/><stop offset="1" stop-color="#0b1020"/>
+    </linearGradient>
+    <radialGradient id="glow" cx=".82" cy=".5" r=".55">
+      <stop offset="0" stop-color="#f43f5e" stop-opacity=".28"/><stop offset="1" stop-color="#f43f5e" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="bar" x1="0" x2="1"><stop offset="0" stop-color="#f43f5e"/><stop offset="1" stop-color="#f59e0b"/></linearGradient>
+  </defs>
+  <rect width="1200" height="360" fill="url(#bg)"/>
+  <rect width="1200" height="360" fill="url(#glow)"/>
+  <rect x="860" y="70" width="240" height="220" rx="28" fill="none" stroke="#f43f5e" stroke-opacity=".45" stroke-width="3"/><polygon points="950,130 950,230 1040,180" fill="#f43f5e"/><rect x="860" y="310" width="240" height="6" rx="3" fill="#f59e0b" fill-opacity=".8"/>
+  <rect x="72" y="74" width="54" height="6" rx="3" fill="url(#bar)"/>
+  <text x="72" y="118" font-family="Segoe UI, Inter, Helvetica, Arial, sans-serif" font-size="19" font-weight="700" letter-spacing="4" fill="#f43f5e">WINDOWS · DESKTOP APP</text>
+  <text x="70" y="196" font-family="Segoe UI, Inter, Helvetica, Arial, sans-serif" font-size="66" font-weight="800" fill="#f8fafc">YouTube Clipper</text>
+  <text x="72" y="242" font-family="Segoe UI, Inter, Helvetica, Arial, sans-serif" font-size="25" fill="#cbd5e1">Baixe, corte e converta. Vertical ou horizontal.</text>
+  <text x="72" y="306" font-family="Segoe UI, Inter, Helvetica, Arial, sans-serif" font-size="17" fill="#94a3b8">ariellaureanorosas · Recife, Brasil</text>
+</svg>
