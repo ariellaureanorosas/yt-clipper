@@ -5,6 +5,7 @@ e modo baixa memória automático.
 
 from __future__ import annotations
 
+import contextlib
 import os
 import re
 import subprocess
@@ -571,7 +572,7 @@ def cut_video(
     end_time: float,
     target_format: str,
     progress_callback=None,
-    cancel_event: threading.Event = None,
+    cancel_event: threading.Event | None = None,
 ) -> str:
     config = get_config()
     caps = get_cached_capabilities()
@@ -642,7 +643,7 @@ def cut_video(
 
     if can_stream_copy:
         logger.info('Usando stream copy (corte instantâneo)')
-        strategies = [StreamCopyStrategy()]
+        strategies: list[EncoderStrategy] = [StreamCopyStrategy()]
     else:
         logger.info(
             'Re-encode necessário: needs_scale=%s, codec=%s', needs_scale, video_codec
@@ -682,6 +683,7 @@ def cut_video(
         time_pattern = re.compile(r'time=(\d+):(\d+):(\d+)\.(\d+)')
 
         stderr_lines = []
+        assert process.stderr is not None  # stdout/stderr via PIPE acima
         for line in process.stderr:
             if cancel_event.is_set():
                 process.kill()
@@ -788,10 +790,8 @@ def download_ffmpeg(progress_callback=None) -> bool:
                     with open(out_path, 'wb') as f:
                         f.write(data)
 
-        try:
+        with contextlib.suppress(OSError):
             os.remove(zip_path)
-        except OSError:
-            pass
 
         if os.path.isfile(os.path.join(assets_dir, 'ffmpeg.exe')):
             if progress_callback:
@@ -803,10 +803,8 @@ def download_ffmpeg(progress_callback=None) -> bool:
         return False
 
     except Exception as e:
-        try:
+        with contextlib.suppress(OSError):
             os.remove(zip_path)
-        except OSError:
-            pass
         if progress_callback:
             progress_callback(0, f'Erro ao baixar ffmpeg: {str(e)[:80]}')
         return False

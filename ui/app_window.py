@@ -3,6 +3,7 @@ Janela principal do YouTube Clipper.
 Interface gráfica com customtkinter.
 """
 
+import contextlib
 import os
 import platform
 import re
@@ -87,10 +88,9 @@ def _parse_time(time_str: str) -> float:
     parts = time_str.strip().split(':')
     if len(parts) == 3:
         return int(parts[0]) * 3600 + int(parts[1]) * 60 + float(parts[2])
-    elif len(parts) == 2:
+    if len(parts) == 2:
         return int(parts[0]) * 60 + float(parts[1])
-    else:
-        return float(parts[0])
+    return float(parts[0])
 
 
 # ──────────────────────────────────────────────────────────────
@@ -161,7 +161,7 @@ class RangeSliderCanvas(ctk.CTkFrame):
         super().configure(**kwargs)
         self._redraw()
 
-    def set(self, start_val: float = None, end_val: float = None):
+    def set(self, start_val: float | None = None, end_val: float | None = None):
         """Define os valores do range."""
         if start_val is not None:
             self._start_val = max(self._from, min(start_val, self._to))
@@ -1190,7 +1190,7 @@ FFprobe: {get_ffprobe_path()}
         try:
             with urllib.request.urlopen(url, timeout=10) as resp:
                 data = resp.read()
-            img = Image.open(BytesIO(data))
+            img: Image.Image = Image.open(BytesIO(data))
             img = img.resize((160, 90), Image.Resampling.LANCZOS)
             ctk_img = ctk.CTkImage(light_image=img, dark_image=img, size=(160, 90))
             self.after(
@@ -1199,7 +1199,7 @@ FFprobe: {get_ffprobe_path()}
         except Exception:
             logger.warning('Não foi possível carregar a miniatura: %s', url)
 
-    def _validate_inputs(self) -> str:
+    def _validate_inputs(self) -> str | None:
         """Valida todas as entradas. Retorna mensagem de erro ou None."""
         if not self.video_info:
             return 'Carregue as informações do vídeo primeiro.'
@@ -1303,15 +1303,11 @@ FFprobe: {get_ffprobe_path()}
             except (ProcessingCancelled, DownloadCancelled):
                 logger.info('Processamento cancelado pelo usuário.')
                 if output_path and os.path.exists(output_path):
-                    try:
+                    with contextlib.suppress(OSError):
                         os.remove(output_path)
-                    except OSError:
-                        pass
                 if self._output_part and os.path.exists(self._output_part):
-                    try:
+                    with contextlib.suppress(OSError):
                         os.remove(self._output_part)
-                    except OSError:
-                        pass
                 self.after(
                     0,
                     lambda: self.status_label.configure(
@@ -1322,15 +1318,11 @@ FFprobe: {get_ffprobe_path()}
             except Exception as e:
                 logger.exception('Falha no processamento do vídeo.')
                 if output_path and os.path.exists(output_path):
-                    try:
+                    with contextlib.suppress(OSError):
                         os.remove(output_path)
-                    except OSError:
-                        pass
                 if self._output_part and os.path.exists(self._output_part):
-                    try:
+                    with contextlib.suppress(OSError):
                         os.remove(self._output_part)
-                    except OSError:
-                        pass
                 err_msg = _format_download_error(e)[:150]
                 self.after(
                     0,
@@ -1374,10 +1366,8 @@ FFprobe: {get_ffprobe_path()}
                 self.cancel_event.set()
             cleanup_for_dir(self._tmp_dir)
             if self._output_part and os.path.exists(self._output_part):
-                try:
+                with contextlib.suppress(OSError):
                     os.remove(self._output_part)
-                except OSError:
-                    pass
         self.destroy()
 
     def _stop_indeterminate(self):

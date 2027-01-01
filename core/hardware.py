@@ -150,7 +150,7 @@ def _detect_gpu_linux() -> tuple[GPUVendor, str]:
 
     # Fallback: /proc/driver/nvidia/version
     try:
-        with open('/proc/driver/nvidia/version', 'r') as f:
+        with open('/proc/driver/nvidia/version') as f:
             content = f.read()
             if 'NVIDIA' in content:
                 return GPUVendor.NVIDIA, "NVIDIA GPU (detected via /proc)"
@@ -254,9 +254,12 @@ def detect_hardware(force_refresh: bool = False) -> HardwareCapabilities:
     global _HARDWARE_CACHE
 
     with _CACHE_LOCK:
-        if not force_refresh and 'data' in _HARDWARE_CACHE:
-            if time.time() - _HARDWARE_CACHE.get('timestamp', 0) < _CACHE_TTL:
-                return _HARDWARE_CACHE['data']
+        if (
+            not force_refresh
+            and 'data' in _HARDWARE_CACHE
+            and time.time() - _HARDWARE_CACHE.get('timestamp', 0) < _CACHE_TTL
+        ):
+            return _HARDWARE_CACHE['data']
 
     logger.info("Detectando hardware do sistema...")
 

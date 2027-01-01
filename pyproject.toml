@@ -10,10 +10,13 @@ target-version = "py311"
 extend-exclude = ["build", "dist", "assets"]
 
 [tool.ruff.lint]
-# E/W: erros e avisos do pycodestyle | F: pyflakes (imports/names) | I: isort
-select = ["E", "F", "W", "I"]
+# E/W: pycodestyle | F: pyflakes | I: isort | B: bugbear (bugs prováveis)
+# UP: sintaxe moderna | SIM: simplificação | C4: comprehensions
+# RET: returns | PIE: misc | RUF: regras do próprio Ruff
+select = ["E", "F", "W", "I", "B", "UP", "SIM", "C4", "RET", "PIE", "RUF"]
 ignore = [
     "E501",  # comprimento de linha é responsabilidade do black
+    "RUF001",  # × e afins são intencionais nos textos em português
 ]
 
 [tool.black]
@@ -45,7 +48,7 @@ omit = [
 
 [tool.coverage.report]
 # Falha o CI se a cobertura do núcleo cair abaixo do mínimo acordado.
-fail_under = 55
+fail_under = 70
 show_missing = true
 skip_covered = true
 exclude_also = [
@@ -53,3 +56,9 @@ exclude_also = [
     "raise NotImplementedError",
 ]
 
+
+[tool.mypy]
+python_version = "3.11"
+ignore_missing_imports = true
+warn_unused_ignores = true
+warn_redundant_casts = true

@@ -10,7 +10,7 @@ import os
 import re
 import threading
 import time
-from typing import Callable
+from collections.abc import Callable
 
 import yt_dlp
 from yt_dlp.utils import DownloadCancelled
@@ -109,9 +109,9 @@ def download_video(
     output_path: str,
     filename: str,
     progress_callback: Callable[[float, str], None] | None = None,
-    start_time: float = None,
-    end_time: float = None,
-    cancel_event: threading.Event = None,
+    start_time: float | None = None,
+    end_time: float | None = None,
+    cancel_event: threading.Event | None = None,
 ) -> str:
     """
     Baixa o vídeo e retorna o caminho do arquivo salvo.
@@ -148,22 +148,20 @@ def download_video(
             pass
 
     # Estado compartilhado entre o hook e o monitor
-    _state = {
-        'last_hook': 0.0,
-        'finished_mb': 0.0,  # streams já concluídas (em MB)
-        'stop': threading.Event(),  # sinaliza o fim do download p/ o monitor
-    }
+    _last_hook = [0.0]
+    _finished_mb = [0.0]  # streams já concluídas (em MB)
+    _stop = threading.Event()  # sinaliza o fim do download p/ o monitor
     if cancel_event is None:
         cancel_event = threading.Event()
 
     def _progress_hook(d):
         status = d.get('status')
         if cancel_event.is_set():
-            raise DownloadCancelled('Cancelado pelo usuário')
+            raise DownloadCancelled('Cancelado pelo usuário') from None
         if status == 'downloading' and progress_callback:
             total = d.get('total_bytes') or d.get('total_bytes_estimate')
             downloaded = d.get('downloaded_bytes', 0)
-            _state['last_hook'] = time.time()
+            _last_hook[0] = time.time()
             speed = d.get('speed')
             speed_str = ''
             if speed:
@@ -179,7 +177,7 @@ def download_video(
                     -1, f'Baixando... {downloaded / 1_000_000:.1f} MB{speed_str}'
                 )
         elif status == 'finished' and progress_callback:
-            _state['finished_mb'] += (
+            _finished_mb[0] += (
                 d.get('total_bytes') or d.get('downloaded_bytes', 0)
             ) / 1_000_000
             progress_callback(100, 'Download concluído, processando...')
@@ -188,13 +186,13 @@ def download_video(
         # Cobre o download via FFmpegFD (subprocesso ffmpeg): o hook não é chamado,
         # então medimos os MB gravados na pasta e, no cancelamento, matamos o ffmpeg.
         token = os.path.basename(output_path)
-        while not _state['stop'].wait(0.5):
+        while not _stop.wait(0.5):
             if cancel_event.is_set():
                 from core.processes import kill_ffmpeg_by_dir_quoted
 
                 kill_ffmpeg_by_dir_quoted(token)
                 return
-            if progress_callback and (time.time() - _state['last_hook']) > 2.5:
+            if progress_callback and (time.time() - _last_hook[0]) > 2.5:
                 try:
                     total = (
                         sum(
@@ -206,7 +204,7 @@ def download_video(
                     )
                 except Exception:
                     total = 0.0
-                base = _state['finished_mb'] + total
+                base = _finished_mb[0] + total
                 if base > 1:
                     progress_callback(-1, f'Baixando... {base:.0f} MB (pode demorar)')
                 else:
@@ -261,12 +259,12 @@ def download_video(
     except Exception:
         if cancel_event.is_set():
             logger.info('Download interrompido (cancelamento): %s', url)
-            raise DownloadCancelled('Cancelado pelo usuário')
+            raise DownloadCancelled('Cancelado pelo usuário') from None
         logger.exception('Falha no download: %s', url)
         raise
     finally:
         cancel_event.clear()
-        _state['stop'].set()
+        _stop.set()
 
     # Encontrar o arquivo baixado
     for ext in ['mp4', 'webm', 'mkv']:
