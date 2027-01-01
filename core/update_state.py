@@ -16,6 +16,7 @@ encerramento no meio da gravação nunca deixe JSON truncado.
 
 from __future__ import annotations
 
+import contextlib
 import json
 import os
 import tempfile
@@ -52,10 +53,8 @@ def _write_json(path: Path, payload: dict) -> Path:
             json.dump(payload, handle, ensure_ascii=False, indent=2)
         os.replace(temp_name, path)
     except Exception:
-        try:
+        with contextlib.suppress(OSError):
             os.unlink(temp_name)
-        except OSError:
-            pass
         raise
     return path
 
@@ -70,10 +69,8 @@ def _read_json(path: Path) -> dict | None:
 
 
 def _remove(path: Path) -> None:
-    try:
+    with contextlib.suppress(OSError):
         path.unlink()
-    except OSError:
-        pass
 
 
 # ── Atualização pendente ──────────────────────────────────────
