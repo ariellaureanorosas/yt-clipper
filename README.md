@@ -13,6 +13,9 @@
 | **202**<br><sub>testes</sub> | **70%**<br><sub>cobertura mínima</sub> | **9:16 · 16:9**<br><sub>formatos</sub> | **MIT**<br><sub>licença</sub> |
 | :---: | :---: | :---: | :---: |
 
+> [!TIP]
+> Cole o link, escolha **vertical** ou **horizontal** e deixe o pipeline decidir o melhor encoding para o seu PC.
+
 ---
 
 ## Destaques
@@ -24,6 +27,16 @@
 - **Pipeline inteligente**: detecta GPU, encoders, RAM e CPU, escolhe o melhor encoding e cai para CPU automaticamente, com modo econômico em PCs com pouca memória.
 
 <a id="instalacao"></a>
+
+## Como funciona
+
+```mermaid
+flowchart LR
+  A[Link do YouTube] --> B[yt-dlp]
+  B --> C[Corte e conversão · ffmpeg]
+  C --> D[Vídeo pronto]
+  C -.->|GPU indisponível| E[Fallback CPU]
+```
 
 ## Instalação
 
