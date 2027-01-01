@@ -24,6 +24,7 @@ não depender de política de execução do PowerShell.
 from __future__ import annotations
 
 import argparse
+import contextlib
 import json
 import logging
 import os
@@ -340,7 +341,9 @@ def read_app_version(exe: Path, timeout: float = VERSION_TIMEOUT_SECONDS) -> str
         try:
             version = target.read_text(encoding='utf-8').strip()
         except OSError as exc:
-            raise UpdateFailure('verify', f'O executável não informou a versão: {exc}')
+            raise UpdateFailure(
+                'verify', f'O executável não informou a versão: {exc}'
+            ) from exc
         if not version:
             raise UpdateFailure('verify', 'O executável novo informou versão vazia.')
         return version
@@ -349,10 +352,8 @@ def read_app_version(exe: Path, timeout: float = VERSION_TIMEOUT_SECONDS) -> str
             'verify', 'O executável novo não respondeu a tempo.'
         ) from exc
     finally:
-        try:
+        with contextlib.suppress(OSError):
             target.unlink()
-        except OSError:
-            pass
 
 
 def verify_installation(install_dir: Path, target_version: str) -> None:
@@ -554,10 +555,8 @@ def run_update(
             _record_failed_version(target_version, result)
 
     _write_json(state_dir() / 'last-result.json', result)
-    try:
+    with contextlib.suppress(OSError):
         pending_path.unlink()
-    except OSError:
-        pass
     _LOG.info('Resultado da atualização: %s', result['status'])
     if _LOG.handlers:
         for handler in list(_LOG.handlers):
