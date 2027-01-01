@@ -27,24 +27,24 @@ from core.hardware import (
 APP_ID = 'ArielRosas.YouTubeClipper'
 
 __all__ = [
-    '__version__',
     'APP_ID',
-    # bootstrap
-    'bootstrap_config',
-    # config
-    'get_config',
-    'set_config',
-    'reset_config',
     'AppConfig',
     'DownloadConfig',
     'EncoderConfig',
-    'HardwareProfile',
     'GPUVendor',
+    'HardwareCapabilities',
+    'HardwareProfile',
     'UpdateConfig',
+    '__version__',
+    # bootstrap
+    'bootstrap_config',
+    'detect_hardware',
     # hardware
     'get_cached_capabilities',
+    # config
+    'get_config',
     'get_hardware_capabilities',
-    'detect_hardware',
     'invalidate_hardware_cache',
-    'HardwareCapabilities',
+    'reset_config',
+    'set_config',
 ]
