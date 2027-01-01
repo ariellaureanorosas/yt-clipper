@@ -1,27 +1,21 @@
-<div align="center">
+<p align="center">
+  <img src="docs/assets/readme-hero.svg" alt="yt-clipper" width="100%" />
+</p>
 
-# 🎬 YouTube Clipper
+<p align="center">
+  <a href="https://github.com/ariellaureanorosas/yt-clipper/actions/workflows/ci.yml"><img alt="CI" src="https://img.shields.io/github/actions/workflow/status/ariellaureanorosas/yt-clipper/ci.yml?branch=main&style=flat-square&label=CI" /></a> <a href="https://github.com/ariellaureanorosas/yt-clipper/releases"><img alt="Release" src="https://img.shields.io/github/v/release/ariellaureanorosas/yt-clipper?style=flat-square&label=release" /></a> <a href="LICENSE"><img alt="licen%C3%A7a" src="https://img.shields.io/badge/licen%C3%A7a-MIT-f43f5e?style=flat-square" /></a> <img alt="Windows" src="https://img.shields.io/badge/Windows-10%2F11-0078D6?style=flat-square" />
+</p>
 
-**Baixe, corte e converta vídeos do YouTube para vertical ou horizontal — sem saber programar.**
+<p align="center">
+  <a href="#destaques">Destaques</a> · <a href="#instalacao">Instalação</a> · <a href="#como-usar">Como usar</a> · <a href="#problemas-comuns">Problemas comuns</a> · <a href="#desenvolvimento">Desenvolvimento</a>
+</p>
 
-[![CI](https://img.shields.io/github/actions/workflow/status/ariellaureanorosas/yt-clipper/ci.yml?branch=main&style=flat-square&label=CI)](https://github.com/ariellaureanorosas/yt-clipper/actions/workflows/ci.yml)
-[![Release](https://img.shields.io/github/v/release/ariellaureanorosas/yt-clipper?style=flat-square&label=release)](https://github.com/ariellaureanorosas/yt-clipper/releases/latest)
-[![Licença MIT](https://img.shields.io/badge/licen%C3%A7a-MIT-blue?style=flat-square)](LICENSE)
-[![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-blue?style=flat-square)](https://www.python.org/downloads/)
-[![Windows 10/11](https://img.shields.io/badge/windows-10%2F11%2064--bit-0078D6?style=flat-square)](#instalacao)
+| **202**<br><sub>testes</sub> | **70%**<br><sub>cobertura mínima</sub> | **9:16 · 16:9**<br><sub>formatos</sub> | **MIT**<br><sub>licença</sub> |
+| :---: | :---: | :---: | :---: |
 
-[Instalação](#instalacao) · [Como usar](#como-usar) · [Problemas comuns](#problemas-comuns) · [Desenvolvimento](#desenvolvimento) · [Estrutura](#estrutura)
+---
 
-</div>
-
-Baixe vídeos do YouTube, corte trechos e converta para formato **vertical (9:16, para TikTok/Shorts/Reels)** ou **horizontal (16:9, para YouTube)** — tudo em um programa simples, com botões.
-
-> Você não precisa saber programar. Siga o passo a passo abaixo.
->
-> **Requisitos mínimos:** Windows 10/11 (64-bit) e 8 GB de RAM. Em PCs com
-> pouca memória o app ativa automaticamente o modo econômico.
-
-## ✨ Destaques
+## Destaques
 
 - **Instalador completo** (~85 MB): Python, yt-dlp e ffmpeg já vêm embutidos — nada para instalar antes ou depois.
 - **Vertical ou horizontal** em poucos cliques: 1080×1920 para Shorts/TikTok/Reels ou 1920×1080 para YouTube.
@@ -31,7 +25,7 @@ Baixe vídeos do YouTube, corte trechos e converta para formato **vertical (9:16
 
 <a id="instalacao"></a>
 
-## 🚀 Instalação
+## Instalação
 
 ### Antes de começar
 
@@ -80,7 +74,7 @@ A partir da versão **1.3.1**, o programa se atualiza sozinho com supervisão:
 
 <a id="como-usar"></a>
 
-## 🎮 Como usar
+## Como usar
 
 1. **Cole o link do vídeo** do YouTube no campo lá de cima. Pode colar o link normal (`https://www.youtube.com/watch?v=...`) ou o link gerado pelo botão **Compartilhar** do YouTube — funcionam `https://youtu.be/...`, `https://www.youtube.com/live/...` (lives/estreias), Shorts, links do celular (`m.youtube.com`) e vídeos incorporados. O `?si=...` no final não atrapalha.
 2. Clique em **Carregar**. O programa mostra o título do vídeo, a duração e a miniatura.
@@ -98,7 +92,7 @@ A partir da versão **1.3.1**, o programa se atualiza sozinho com supervisão:
 
 <a id="problemas-comuns"></a>
 
-## 🛠 Problemas comuns
+## Problemas comuns
 
 ### "Windows impediu a execução" (tela azul)
 
@@ -135,7 +129,7 @@ Feche e abra de novo. Se continuar, execute o `YouTubeClipper-Setup-<versão>.ex
 
 <a id="desenvolvimento"></a>
 
-## 💻 Desenvolvimento
+## Desenvolvimento
 
 **Tecnologias:** Python 3.11+ + CustomTkinter (interface), yt-dlp (download), ffmpeg (corte/conversão).
 
@@ -240,7 +234,7 @@ O corte por *stream copy* usa `-noaccurate_seek` + `-avoid_negative_ts make_zero
 
 <a id="estrutura"></a>
 
-## 🗂 Estrutura do projeto
+## Estrutura do projeto
 
 ```
 yt-clipper/
