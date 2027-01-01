@@ -27,11 +27,13 @@ jobs:
           cache: 'pip'
           cache-dependency-path: requirements-dev.txt
       - name: Instalar ferramentas
-        run: pip install --upgrade pip ruff black
+        run: pip install --upgrade pip ruff black mypy
       - name: Ruff
         run: ruff check .
       - name: Black
-        run: black --check core ui tests main.py
+        run: black --check core ui tests main.py tools
+      - name: Mypy
+        run: mypy core ui main.py tools/update_helper.py
 
   test:
     name: Testes
