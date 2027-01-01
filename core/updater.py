@@ -15,6 +15,7 @@ apenas expõe as funções usadas pela interface.
 
 from __future__ import annotations
 
+import contextlib
 import hashlib
 import json
 import os
@@ -489,10 +490,8 @@ def apply_update_and_restart(installer: Path, target_version: str) -> None:
             break
         time.sleep(0.2)
 
-    try:
+    with contextlib.suppress(OSError):
         process.terminate()
-    except OSError:
-        pass
     update_state.clear_pending()
     raise UpdateError(
         'O supervisor de atualização não confirmou o início; a instalação '
