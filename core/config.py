@@ -7,12 +7,12 @@ from __future__ import annotations
 
 import os
 from dataclasses import dataclass, field, replace
-from enum import Enum
+from enum import StrEnum
 from pathlib import Path
 from typing import Self
 
 
-class HardwareProfile(str, Enum):
+class HardwareProfile(StrEnum):
     """Perfis de hardware pré-definidos."""
 
     HIGH_END = "high_end"  # 32GB+ RAM, GPU dedicada NVIDIA/AMD
@@ -21,7 +21,7 @@ class HardwareProfile(str, Enum):
     CI_CD = "ci_cd"  # Ambiente controlado, determinístico
 
 
-class GPUVendor(str, Enum):
+class GPUVendor(StrEnum):
     """Fabricantes de GPU conhecidos."""
 
     NVIDIA = "nvidia"
@@ -54,7 +54,7 @@ class DownloadConfig:
     @property
     def ydl_params(self) -> dict:
         """Gera parâmetros compatíveis com yt-dlp.YoutubeDL."""
-        params = {
+        params: dict[str, object] = {
             'socket_timeout': self.socket_timeout,
             'retries': self.retries,
             'fragment_retries': self.fragment_retries,
@@ -241,16 +241,10 @@ class AppConfig:
         # Diretórios
         base_dir = Path(__file__).parent.parent
         assets_dir = Path(os.getenv("YTCLIPPER_ASSETS_DIR", base_dir / "assets"))
-        temp_dir = (
-            Path(os.getenv("YTCLIPPER_TEMP_DIR"))
-            if os.getenv("YTCLIPPER_TEMP_DIR")
-            else None
-        )
-        log_dir = (
-            Path(os.getenv("YTCLIPPER_LOG_DIR"))
-            if os.getenv("YTCLIPPER_LOG_DIR")
-            else None
-        )
+        temp_env = os.getenv("YTCLIPPER_TEMP_DIR")
+        temp_dir = Path(temp_env) if temp_env else None
+        log_env = os.getenv("YTCLIPPER_LOG_DIR")
+        log_dir = Path(log_env) if log_env else None
 
         # Download config via env (para CI/CD tuning)
         download = DownloadConfig(
