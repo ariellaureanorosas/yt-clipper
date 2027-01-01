@@ -1,5 +1,7 @@
 """Testes da validação de links e do tratamento de erros de download."""
 
+from typing import ClassVar
+
 import pytest
 
 from core.downloader import _format_download_error, is_valid_youtube_url
@@ -70,7 +72,7 @@ def test_remove_prefixo_error_duplicado():
 class _FakeYDL:
     """Substitui yt_dlp.YoutubeDL nos testes."""
 
-    info = {
+    info: ClassVar[dict] = {
         'title': 'Meu vídeo',
         'duration': 120,
         'thumbnail': 'http://img',
