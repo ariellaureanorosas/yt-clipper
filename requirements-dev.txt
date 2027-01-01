@@ -6,7 +6,8 @@
 pytest>=9.2.0
 pytest-cov>=7.1.0
 
-# Lint e formatação
+# Lint, formatação e tipagem
+mypy>=1.18.0
 ruff>=0.17.8
 black>=26.12.0
 pre-commit>=4.7.0
