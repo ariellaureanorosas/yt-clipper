@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="docs/assets/readme-hero.svg" alt="yt-clipper" width="100%" />
+  <img src="docs/assets/readme-hero.png" alt="yt-clipper" width="100%" />
 </p>
 
 <p align="center">
